@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baggu - Wireframe Sketch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    background: #111;
+    color: #e0e0e0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 1px solid #333;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .logo span { color: #888; font-weight: 300; font-size: 11px; margin-left: 8px; letter-spacing: 1px; }
+  nav { display: flex; gap: 24px; }
+  nav a {
+    color: #888;
+    text-decoration: none;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  nav a:hover { color: #fff; }
+  .search-box {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #888;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    width: 200px;
+  }
+  .stats {
+    padding: 8px 24px;
+    border-bottom: 1px solid #222;
+    font-size: 11px;
+    color: #555;
+    display: flex;
+    gap: 24px;
+  }
+  .stats strong { color: #888; }
+  .main {
+    display: flex;
+    min-height: calc(100vh - 100px);
+  }
+  .sidebar {
+    width: 220px;
+    border-right: 1px solid #222;
+    padding: 20px;
+    flex-shrink: 0;
+  }
+  .filter-group { margin-bottom: 20px; }
+  .filter-group h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    color: #999;
+    font-size: 12px;
+  }
+  .filter-option:hover { color: #fff; }
+  .filter-checkbox {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #444;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .filter-checkbox.active {
+    background: #fff;
+    border-color: #fff;
+  }
+  .filter-count { color: #444; font-size: 10px; margin-left: auto; }
+  .gender-toggle {
+    display: flex;
+    border: 1px solid #333;
+    margin-bottom: 20px;
+  }
+  .gender-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    cursor: pointer;
+  }
+  .gender-btn.active {
+    background: #fff;
+    color: #111;
+  }
+  .catalog {
+    flex: 1;
+    padding: 20px;
+  }
+  .sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 11px;
+    color: #555;
+  }
+  .sort-options { display: flex; gap: 16px; }
+  .sort-options a { color: #666; text-decoration: none; font-size: 11px; }
+  .sort-options a.active { color: #fff; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid #222;
+    padding: 12px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { border-color: #555; }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #1a1a1a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 32px;
+    border: 1px dashed #2a2a2a;
+  }
+  .card-brand {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+    margin-bottom: 2px;
+  }
+  .card-name {
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .card-meta {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .card-price {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .card-tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 9px;
+    padding: 2px 6px;
+    border: 1px solid #333;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .detail-overlay {
+    position: fixed;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100vh;
+    background: #151515;
+    border-left: 1px solid #333;
+    padding: 32px;
+    overflow-y: auto;
+    display: none;
+  }
+  .detail-overlay.visible { display: block; }
+  .detail-name { font-size: 20px; color: #fff; font-weight: 700; margin-bottom: 4px; }
+  .detail-brand { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .detail-price { font-size: 24px; color: #fff; margin-bottom: 20px; }
+  .detail-section { margin-bottom: 20px; }
+  .detail-section h4 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 4px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 12px;
+  }
+  .spec-label { color: #666; }
+  .spec-value { color: #ccc; }
+  .review-summary {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.6;
+    font-style: italic;
+    padding: 12px;
+    border-left: 2px solid #333;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">BAGGU <span>the bag catalog</span></div>
+    <nav>
+      <a href="#">Collection</a>
+      <a href="#">Brands</a>
+      <a href="#">Categories</a>
+      <a href="#" style="color:#444">Quiz</a>
+    </nav>
+    <input class="search-box" placeholder="Search bags, brands..." />
+  </header>
+
+  <div class="stats">
+    <span><strong>87</strong> bags</span>
+    <span><strong>34</strong> brands</span>
+    <span><strong>6</strong> categories</span>
+    <span style="margin-left:auto">Showing: All &bull; Men &amp; Women</span>
+  </div>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="gender-toggle">
+        <div class="gender-btn active">All</div>
+        <div class="gender-btn">Men</div>
+        <div class="gender-btn">Women</div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Category</h3>
+        <div class="filter-option"><span class="filter-checkbox active"></span> Backpacks <span class="filter-count">28</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Totes <span class="filter-count">19</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Messenger <span class="filter-count">12</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Suitcases <span class="filter-count">15</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Duffels <span class="filter-count">8</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Slings <span class="filter-count">5</span></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Price</h3>
+        <div class="filter-option"><span class="filter-checkbox"></span> Under $50 <span class="filter-count">12</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> $50-100 <span class="filter-count">24</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> $100-200 <span class="filter-count">31</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> $200+ <span class="filter-count">20</span></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Features</h3>
+        <div class="filter-option"><span class="filter-checkbox"></span> Laptop Sleeve <span class="filter-count">42</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Waterproof <span class="filter-count">18</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Carry-on Size <span class="filter-count">23</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Water Bottle <span class="filter-count">35</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Expandable <span class="filter-count">9</span></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Material</h3>
+        <div class="filter-option"><span class="filter-checkbox"></span> Nylon <span class="filter-count">38</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Canvas <span class="filter-count">15</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Leather <span class="filter-count">22</span></div>
+        <div class="filter-option"><span class="filter-checkbox"></span> Cordura <span class="filter-count">12</span></div>
+      </div>
+    </aside>
+
+    <main class="catalog">
+      <div class="sort-bar">
+        <span>87 bags match your filters</span>
+        <div class="sort-options">
+          <a href="#" class="active">Newest</a>
+          <a href="#">Price &uarr;</a>
+          <a href="#">Price &darr;</a>
+          <a href="#">A-Z</a>
+          <a href="#">Rating</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card" onclick="document.querySelector('.detail-overlay').classList.toggle('visible')">
+          <div class="card-img">&#x1F392;</div>
+          <div class="card-brand">Aer</div>
+          <div class="card-name">Travel Pack 3</div>
+          <div class="card-meta">33L &bull; 1.8kg &bull; 15" laptop</div>
+          <div class="card-price">$250</div>
+          <div class="card-tags">
+            <span class="tag">Backpack</span>
+            <span class="tag">Travel</span>
+            <span class="tag">Laptop</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F4BC;</div>
+          <div class="card-brand">Peak Design</div>
+          <div class="card-name">Everyday Tote V2</div>
+          <div class="card-meta">15L &bull; 0.9kg &bull; 13" laptop</div>
+          <div class="card-price">$110</div>
+          <div class="card-tags">
+            <span class="tag">Tote</span>
+            <span class="tag">EDC</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F9F3;</div>
+          <div class="card-brand">Away</div>
+          <div class="card-name">The Carry-On</div>
+          <div class="card-meta">39.8L &bull; 3.4kg &bull; Hardshell</div>
+          <div class="card-price">$275</div>
+          <div class="card-tags">
+            <span class="tag">Suitcase</span>
+            <span class="tag">Carry-on</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F392;</div>
+          <div class="card-brand">Bellroy</div>
+          <div class="card-name">Tokyo Totepack</div>
+          <div class="card-meta">16L &bull; 0.7kg &bull; 15" laptop</div>
+          <div class="card-price">$179</div>
+          <div class="card-tags">
+            <span class="tag">Backpack</span>
+            <span class="tag">Tote</span>
+            <span class="tag">Laptop</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F4BC;</div>
+          <div class="card-brand">Patagonia</div>
+          <div class="card-name">Black Hole Duffel 55L</div>
+          <div class="card-meta">55L &bull; 1.1kg &bull; Waterproof</div>
+          <div class="card-price">$149</div>
+          <div class="card-tags">
+            <span class="tag">Duffel</span>
+            <span class="tag">Travel</span>
+            <span class="tag">Waterproof</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F392;</div>
+          <div class="card-brand">Fjallraven</div>
+          <div class="card-name">Kanken</div>
+          <div class="card-meta">16L &bull; 0.3kg &bull; Canvas</div>
+          <div class="card-price">$80</div>
+          <div class="card-tags">
+            <span class="tag">Backpack</span>
+            <span class="tag">Casual</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F4BC;</div>
+          <div class="card-brand">Aer</div>
+          <div class="card-name">City Sling 2</div>
+          <div class="card-meta">4.5L &bull; 0.5kg &bull; Cordura</div>
+          <div class="card-price">$85</div>
+          <div class="card-tags">
+            <span class="tag">Sling</span>
+            <span class="tag">EDC</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">&#x1F392;</div>
+          <div class="card-brand">Osprey</div>
+          <div class="card-name">Farpoint 40</div>
+          <div class="card-meta">40L &bull; 1.5kg &bull; 15" laptop</div>
+          <div class="card-price">$185</div>
+          <div class="card-tags">
+            <span class="tag">Backpack</span>
+            <span class="tag">Travel</span>
+            <span class="tag">Carry-on</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="detail-overlay">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <div class="detail-brand">Aer</div>
+          <div class="detail-name">Travel Pack 3</div>
+        </div>
+        <div style="cursor:pointer;color:#555;font-size:20px" onclick="document.querySelector('.detail-overlay').classList.remove('visible')">&times;</div>
+      </div>
+
+      <div class="detail-price">$250</div>
+
+      <div class="detail-section">
+        <h4>Specifications</h4>
+        <div class="spec-row"><span class="spec-label">Volume</span><span class="spec-value">33L</span></div>
+        <div class="spec-row"><span class="spec-label">Weight</span><span class="spec-value">1.8 kg</span></div>
+        <div class="spec-row"><span class="spec-label">Laptop</span><span class="spec-value">Up to 15"</span></div>
+        <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">1680D Cordura</span></div>
+        <div class="spec-row"><span class="spec-label">Dimensions</span><span class="spec-value">55 x 35 x 22 cm</span></div>
+        <div class="spec-row"><span class="spec-label">Pockets</span><span class="spec-value">8 (3 external)</span></div>
+        <div class="spec-row"><span class="spec-label">Water Resistance</span><span class="spec-value">DWR coating</span></div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Features</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="tag">Laptop Sleeve</span>
+          <span class="tag">Water Bottle</span>
+          <span class="tag">Carry-on Size</span>
+          <span class="tag">Shoe Compartment</span>
+          <span class="tag">Luggage Passthrough</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Traits</h4>
+        <div class="spec-row">
+          <span class="spec-label">Organization</span>
+          <span class="spec-value">
+            <span style="display:inline-block;width:60px;height:4px;background:#333;position:relative;">
+              <span style="display:inline-block;width:80%;height:100%;background:#fff;position:absolute;left:0;top:0;"></span>
+            </span> 8/10
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Weather Resistance</span>
+          <span class="spec-value">
+            <span style="display:inline-block;width:60px;height:4px;background:#333;position:relative;">
+              <span style="display:inline-block;width:60%;height:100%;background:#fff;position:absolute;left:0;top:0;"></span>
+            </span> 6/10
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Comfort</span>
+          <span class="spec-value">
+            <span style="display:inline-block;width:60px;height:4px;background:#333;position:relative;">
+              <span style="display:inline-block;width:70%;height:100%;background:#fff;position:absolute;left:0;top:0;"></span>
+            </span> 7/10
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Packability</span>
+          <span class="spec-value">
+            <span style="display:inline-block;width:60px;height:4px;background:#333;position:relative;">
+              <span style="display:inline-block;width:40%;height:100%;background:#fff;position:absolute;left:0;top:0;"></span>
+            </span> 4/10
+          </span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Review Summary</h4>
+        <div class="review-summary">
+          "The Aer Travel Pack 3 is the gold standard for one-bag travel. Fits under most airline seats, the organization is best-in-class for its size. The main complaints are weight (heavier than competitors) and the water bottle pocket is tight. If you travel 1-2 weeks with a single bag, this is the one." — Summarized from 12 reviews
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Similar Bags</h4>
+        <div style="display:flex;gap:8px;">
+          <div style="border:1px solid #222;padding:8px;flex:1;font-size:11px;">
+            <div style="color:#555;font-size:9px;">OSPREY</div>
+            <div style="color:#ccc;">Farpoint 40</div>
+            <div style="color:#888;">$185</div>
+          </div>
+          <div style="border:1px solid #222;padding:8px;flex:1;font-size:11px;">
+            <div style="color:#555;font-size:9px;">PEAK DESIGN</div>
+            <div style="color:#ccc;">Travel Backpack 45L</div>
+            <div style="color:#888;">$300</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
